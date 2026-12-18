@@ -1,5 +1,9 @@
 # MacKeys
 
+<p align="center">
+  <b>简体中文</b> · <a href="README.en.md">English</a>
+</p>
+
 轻量级、高性能的 Windows 桌面端 macOS 风格改键工具，使用纯 Rust（Edition 2021）与 Win32 底层 API 构建。无需依赖 AutoHotkey 或 Python 运行时，单可执行文件即可常驻系统托盘，在**不破坏 Windows 原生快捷键**的前提下提供接近 macOS 的复制粘贴、常用编辑与输入法切换体验。
 
 <p align="center">

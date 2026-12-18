@@ -1,0 +1,20 @@
+# Rust / Cargo 构建产物
+/target/
+**/*.rs.bk
+*.pdb
+
+# 本地运行时生成的个人配置
+config.toml
+
+# 编辑器与 IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统与临时文件
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.log

@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="716" viewBox="0 0 600 716" role="img" aria-label="MacKeys 设置界面预览">
+  <defs>
+    <linearGradient id="studioBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ECECF1"/>
+      <stop offset="100%" stop-color="#E2E2E9"/>
+    </linearGradient>
+    <filter id="winShadow" x="-8%" y="-6%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#1C1C21" flood-opacity="0.14"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#1C1C21" flood-opacity="0.06"/>
+    </filter>
+    <style>
+      text {
+        font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      .title { font-size: 14px; font-weight: 600; fill: #1C1C21; }
+      .title-off { font-size: 14px; font-weight: 600; fill: #85858D; }
+      .pref-title { font-size: 12.5px; font-weight: 600; fill: #1C1C21; }
+      .label { font-size: 12px; fill: #4B4B53; }
+      .muted { font-size: 11.2px; fill: #85858D; }
+      .faint { font-size: 11.2px; fill: #B9B9C2; }
+      .seg-on { font-size: 12px; fill: #1C1C21; }
+      .seg-off { font-size: 12px; fill: #4B4B53; }
+      .tick { font-size: 10px; fill: #85858D; }
+    </style>
+  </defs>
+
+  <!-- Studio showcase backdrop -->
+  <rect width="600" height="716" rx="18" fill="url(#studioBg)"/>
+
+  <!-- Main Window (500 x 636) -->
+  <g filter="url(#winShadow)">
+    <rect x="50" y="40" width="500" height="636" rx="12" fill="#F4F4F6" stroke="#DCDCE2" stroke-width="1"/>
+  </g>
+
+  <!-- Native Windows 11 Light Title Bar -->
+  <g>
+    <!-- Custom ⌘ App Icon -->
+    <rect x="64" y="49" width="16" height="16" rx="4" fill="#45474E"/>
+    <text x="72" y="61" text-anchor="middle" font-size="10.5" fill="#FFFFFF">⌘</text>
+    <text x="87" y="61" font-size="12" fill="#1C1C21">MacKeys</text>
+
+    <!-- Minimize / Maximize (disabled) / Close -->
+    <line x1="459" y1="57" x2="469" y2="57" stroke="#4B4B53" stroke-width="1.1"/>
+    <rect x="491" y="52" width="9" height="9" rx="1" fill="none" stroke="#C8C8D0" stroke-width="1.1"/>
+    <line x1="523" y1="52" x2="532" y2="61" stroke="#4B4B53" stroke-width="1.2"/>
+    <line x1="532" y1="52" x2="523" y2="61" stroke="#4B4B53" stroke-width="1.2"/>
+  </g>
+
+  <!-- Top Status & Action Bar -->
+  <g>
+    <circle cx="70" cy="96" r="4" fill="#2F9E5B"/>
+    <text x="81" y="100.5" font-size="13.5" font-weight="600" fill="#1C1C21">运行中</text>
+    <text x="128" y="100" font-size="12" fill="#B9B9C2">·</text>
+    <text x="139" y="100" font-size="12" fill="#85858D">全局键位映射已激活</text>
+
+    <!-- Pause Button -->
+    <rect x="450" y="82" width="84" height="28" rx="8" fill="#FFFFFF" stroke="#E3E3E8" stroke-width="1"/>
+    <text x="492" y="100" text-anchor="middle" font-size="12" font-weight="600" fill="#1C1C21">暂停映射</text>
+
+    <!-- Header Divider -->
+    <line x1="50" y1="120" x2="550" y2="120" stroke="#E3E3E8" stroke-width="1"/>
+  </g>
+
+  <!-- Card 1: Command 键映射 -->
+  <g>
+    <rect x="66" y="132" width="468" height="114" rx="14" fill="#FFFFFF" stroke="#E3E3E8" stroke-width="1"/>
+    <text x="81" y="156" class="title">Command 键映射</text>
+    <!-- Toggle ON -->
+    <rect x="483" y="142" width="36" height="20" rx="10" fill="#45474E"/>
+    <circle cx="509" cy="152" r="7.5" fill="#FFFFFF"/>
+
+    <!-- Physical Key Row -->
+    <text x="81" y="189" class="label">物理键</text>
+    <rect x="142" y="171" width="204" height="28" rx="9" fill="#F1F1F4" stroke="#E3E3E8" stroke-width="1"/>
+    <rect x="144" y="173" width="98" height="24" rx="7" fill="#FFFFFF" stroke="#E3E3E8" stroke-width="1"/>
+    <text x="193" y="189" text-anchor="middle" class="seg-on">左 Alt (LAlt)</text>
+    <text x="294" y="189" text-anchor="middle" class="seg-off">左 Win (LWin)</text>
+
+    <!-- Description -->
+    <text x="81" y="216" class="muted">支持常用编辑与浏览组合键（C/V/X/Z/A/S/F/W/T/R），不改变修饰键本身。</text>
+    <text x="81" y="233" class="muted">Win 键快捷键以及 Alt + Tab、Alt + F4 等系统操作均保持 Windows 原生行为。</text>
+  </g>
+
+  <!-- Card 2: Caps Lock 智能双模 -->
+  <g>
+    <rect x="66" y="256" width="468" height="138" rx="14" fill="#FFFFFF" stroke="#E3E3E8" stroke-width="1"/>
+    <text x="81" y="280" class="title">Caps Lock 智能双模</text>
+    <!-- Toggle ON -->
+    <rect x="483" y="266" width="36" height="20" rx="10" fill="#45474E"/>
+    <circle cx="509" cy="276" r="7.5" fill="#FFFFFF"/>
+
+    <text x="81" y="299" class="muted">短按切换输入法，按住超过阈值后触发原生大写锁定。</text>
+
+    <!-- Threshold Slider Row -->
+    <text x="81" y="330" class="label">长按阈值</text>
+    <rect x="148" y="324" width="282" height="4" rx="2" fill="#E3E3E8"/>
+    <rect x="148" y="324" width="85" height="4" rx="2" fill="#45474E"/>
+    <circle cx="233" cy="326" r="6.5" fill="#FFFFFF" stroke="#45474E" stroke-width="1.5"/>
+    <text x="142" y="344" class="tick">100 ms</text>
+    <text x="401" y="344" class="tick">600 ms</text>
+
+    <!-- Numeric Box -->
+    <rect x="445" y="313" width="74" height="26" rx="8" fill="#F9F9FB" stroke="#E3E3E8" stroke-width="1"/>
+    <text x="482" y="330" text-anchor="middle" font-size="12" fill="#1C1C21">250 ms</text>
+
+    <!-- IME Shortcut Row -->
+    <text x="81" y="373" class="label">短按切换</text>
+    <rect x="142" y="355" width="152" height="28" rx="9" fill="#F1F1F4" stroke="#E3E3E8" stroke-width="1"/>
+    <rect x="144" y="357" width="54" height="24" rx="7" fill="#FFFFFF" stroke="#E3E3E8" stroke-width="1"/>
+    <text x="171" y="373" text-anchor="middle" class="seg-on">Shift</text>
+    <text x="246" y="373" text-anchor="middle" class="seg-off">Ctrl + Space</text>
+  </g>
+
+  <!-- Card 3: Option 按词编辑 (Disabled State) -->
+  <g>
+    <rect x="66" y="404" width="468" height="64" rx="14" fill="#F9F9FB" stroke="#ECECF0" stroke-width="1"/>
+    <text x="81" y="428" class="title-off">Option 按词编辑</text>
+    <!-- Toggle OFF -->
+    <rect x="483" y="414" width="36" height="20" rx="10" fill="#DCDCE4"/>
+    <circle cx="493" cy="424" r="7.5" fill="#FFFFFF"/>
+
+    <text x="81" y="449" class="faint">仅使用右 Alt (RAlt)，支持按词移动光标（右 Alt + ←/→）与按词删除（右 Alt + Backspace）。</text>
+  </g>
+
+  <!-- Preferences Section -->
+  <text x="68" y="489" font-size="12" font-weight="600" fill="#85858D">偏好设置</text>
+
+  <!-- Card 4: 偏好设置 -->
+  <g>
+    <rect x="66" y="497" width="468" height="122" rx="14" fill="#FFFFFF" stroke="#E3E3E8" stroke-width="1"/>
+
+    <!-- Row 1: 开机自启 -->
+    <text x="81" y="516" class="pref-title">开机自启</text>
+    <text x="81" y="532" class="muted">以管理员权限静默启动至托盘，避免在部分系统窗口中失效</text>
+    <rect x="483" y="511" width="36" height="20" rx="10" fill="#DCDCE4"/>
+    <circle cx="493" cy="521" r="7.5" fill="#FFFFFF"/>
+
+    <line x1="81" y1="541" x2="519" y2="541" stroke="#ECECF0" stroke-width="1"/>
+
+    <!-- Row 2: 终端智能适配 -->
+    <text x="81" y="558" class="pref-title">终端智能适配</text>
+    <text x="81" y="574" class="muted">在现代终端中，Command + C/V 自动转为 Ctrl + Shift + C/V</text>
+    <rect x="483" y="553" width="36" height="20" rx="10" fill="#45474E"/>
+    <circle cx="509" cy="563" r="7.5" fill="#FFFFFF"/>
+
+    <line x1="81" y1="583" x2="519" y2="583" stroke="#ECECF0" stroke-width="1"/>
+
+    <!-- Row 3: 关闭窗口时最小化到托盘 -->
+    <text x="81" y="600" class="pref-title">关闭窗口时最小化到托盘</text>
+    <text x="81" y="613" class="muted">点击关闭按钮后继续在后台运行，可从系统托盘重新打开</text>
+    <rect x="483" y="593" width="36" height="20" rx="10" fill="#45474E"/>
+    <circle cx="509" cy="603" r="7.5" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Bottom Footer -->
+  <g>
+    <line x1="50" y1="628" x2="550" y2="628" stroke="#E3E3E8" stroke-width="1"/>
+    <text x="66" y="656" font-size="12" fill="#85858D">所有更改已生效</text>
+
+    <rect x="430" y="637" width="104" height="30" rx="8" fill="#F1F1F4" stroke="#E3E3E8" stroke-width="1"/>
+    <text x="482" y="656" text-anchor="middle" font-size="12.5" font-weight="600" fill="#B9B9C2">已生效</text>
+  </g>
+</svg>

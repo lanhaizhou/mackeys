@@ -6,6 +6,40 @@
   <img src="docs/preview.svg" alt="MacKeys 设置界面预览" width="460" />
 </p>
 
+## 快速开始
+
+### 直接下载使用（推荐）
+
+无需安装和配置开发环境，绿色单文件开箱即用：
+
+1. 直接点击 [**下载最新版 `mackeys.exe`**](https://github.com/lanhaizhou/mackeys/releases/latest/download/mackeys.exe)，或前往 [Releases 页面](https://github.com/lanhaizhou/mackeys/releases) 查看历史版本与更新日志。
+2. 将 `mackeys.exe` 放到任意常用目录（如 `D:\Tools\MacKeys\`）后双击运行即可。
+3. 首次运行若遇到 Windows Defender / SmartScreen 提示未签名，点击「更多信息」→「仍要运行」即可。
+
+### 开启管理员权限开机自启
+
+1. 右键以 **管理员身份运行** `mackeys.exe`。
+2. 在设置面板底部开启 **开机自启** 开关并点击 **保存并应用**（或通过托盘右键菜单勾选）。
+3. 可在管理员 PowerShell 中验证任务计划程序是否创建成功：
+   ```powershell
+   schtasks /Query /TN MacKeysAutoStart /V /FO LIST
+   ```
+
+### 从源码编译
+
+需要 Rust 工具链（Edition 2021，推荐使用 `rustup` + `stable-x86_64-pc-windows-msvc`）：
+
+```powershell
+# 静态检查
+cargo check
+
+# 编译 Release 版本（不弹控制台黑框，开启 LTO 优化）
+cargo build --release
+
+# 运行（如需静默启动到托盘可加 --minimized）
+.\target\release\mackeys.exe
+```
+
 ## 核心特性（零冲突透传设计）
 
 ### 1. Command 键映射（默认 `左 Alt (LAlt)`，支持切换 `左 Win (LWin)`）
@@ -37,6 +71,13 @@
 | 切换输入法 / 大写锁定 | 短按 / 长按 `Caps Lock` | `Shift`（或 `Ctrl + Space`）/ 原生 `Caps Lock` |
 | 按词移动 / 删除（需开启） | `右 Alt + ← / → / Backspace` | `Ctrl + ← / → / Backspace` |
 
+## 系统与运行环境
+
+- **操作系统**：支持 **Windows 10 / Windows 11（64 位）**；不支持 Windows 7 / 8。
+- **零外部运行时依赖**：单可执行文件即可运行，无需安装 AutoHotkey、Python 或 .NET 运行时；配置优先写入程序同级 `config.toml`，若放在 `Program Files` 等只读目录则自动回退至 `%APPDATA%\MacKeys\config.toml`。
+- **界面与标题栏适配**：Windows 11 会自动启用与界面同色（`#F4F4F6`）的原生融合标题栏；Windows 10 不支持 `DWMWA_CAPTION_COLOR`，会自动退回系统默认浅色标题栏，不影响功能使用。
+- **图形与权限说明**：设置窗口基于 OpenGL 渲染，需常规显卡/核显驱动（无 GPU 加速的远程桌面或极简虚拟机可能无法打开设置窗口）；如需在任务管理器、管理员终端等高权限窗口中生效，请以管理员身份运行或开启内置的管理员权限开机自启。
+
 ## 界面与架构设计
 
 - **扁平浅色桌面界面**：基于 `egui` / `eframe` 打造的低饱和浅冷灰（`#F4F4F6` + `#FFFFFF`）极简设置界面，适配 Windows 11 原生 DWM 浅色标题栏与内置 64×64 抗锯齿 `⌘` 图标；支持 `Ctrl + S` 快捷保存、未保存改动状态提示与关闭前二次确认。
@@ -45,44 +86,3 @@
 - **单实例互斥与防卡键保护**：启动时创建 `Local\MacKeys_SingleInstance_Mutex` 防止多开冲突；配合 `GetAsyncKeyState` 实时修饰键校验与超时复位机制，避免 UAC/锁屏导致的粘键。
 - **非破坏性配置加载**：优先读写可执行文件同级 `config.toml`，权限不足时自动回退至 `%APPDATA%\MacKeys\config.toml`；若现有配置文件格式损坏，保留原文件不覆盖并在界面提示。
 - **最高权限静默自启**：通过 `schtasks` 创建带 `/RL HIGHEST` 且附带 `--minimized` 参数的计划任务，开机静默常驻托盘，同时适配中文 Windows 的 OEM/ACP 错误输出解码。
-
-## 系统与运行环境
-
-- **操作系统**：支持 **Windows 10 / Windows 11（64 位）**；不支持 Windows 7 / 8。
-- **零外部运行时依赖**：单可执行文件即可运行，无需安装 AutoHotkey、Python 或 .NET 运行时；配置优先写入程序同级 `config.toml`，若放在 `Program Files` 等只读目录则自动回退至 `%APPDATA%\MacKeys\config.toml`。
-- **界面与标题栏适配**：Windows 11 会自动启用与界面同色（`#F4F4F6`）的原生融合标题栏；Windows 10 不支持 `DWMWA_CAPTION_COLOR`，会自动退回系统默认浅色标题栏，不影响功能使用。
-- **图形与权限说明**：设置窗口基于 OpenGL 渲染，需常规显卡/核显驱动（无 GPU 加速的远程桌面或极简虚拟机可能无法打开设置窗口）；如需在任务管理器、管理员终端等高权限窗口中生效，请以管理员身份运行或开启内置的管理员权限开机自启。
-
-## 快速开始
-
-### 直接下载使用（推荐）
-
-无需安装和配置开发环境，绿色单文件开箱即用：
-
-1. 1. 直接点击 [**下载最新版 `mackeys.exe`**](https://github.com/lanhaizhou/mackeys/releases/latest/download/mackeys.exe)，或前往 [Releases 页面](https://github.com/lanhaizhou/mackeys/releases) 查看历史版本与更新日志。
-2. 将 `mackeys.exe` 放到任意常用目录（如 `D:\Tools\MacKeys\`）后双击运行即可。
-3. 首次运行若遇到 Windows Defender / SmartScreen 提示未签名，点击「更多信息」→「仍要运行」即可。
-
-### 从源码编译
-
-需要 Rust 工具链（Edition 2021，推荐使用 `rustup` + `stable-x86_64-pc-windows-msvc`）：
-
-```powershell
-# 静态检查
-cargo check
-
-# 编译 Release 版本（不弹控制台黑框，开启 LTO 优化）
-cargo build --release
-
-# 运行（如需静默启动到托盘可加 --minimized）
-.\target\release\mackeys.exe
-```
-
-### 开启管理员权限开机自启
-
-1. 右键以 **管理员身份运行** `mackeys.exe`。
-2. 在设置面板底部开启 **开机自启** 开关并点击 **保存并应用**（或通过托盘右键菜单勾选）。
-3. 可在管理员 PowerShell 中验证任务计划程序是否创建成功：
-   ```powershell
-   schtasks /Query /TN MacKeysAutoStart /V /FO LIST
-   ```
